@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雾岛的圣诞祝福</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    color: white;
+    font-family: "Microsoft YaHei", serif;
+    background:
+      radial-gradient(ellipse at 50% 35%, #1b3654 0%, #10233c 48%, #071426 100%);
+}
+
+.scene {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 580px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* 星空 */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #fff0c1;
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.25); }
+}
+
+/* 月亮 */
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f6eac8;
+    box-shadow: 0 0 25px rgba(255,232,180,.3);
+    opacity: .85;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 13px;
+    width: 43px;
+    height: 43px;
+    background: #142943;
+    border-radius: 50%;
+}
+
+/* 主体 */
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 15px;
+}
+
+/* 顶部标题 */
+
+.heading {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #e9d4a6;
+    margin-bottom: 5px;
+    opacity: .9;
+}
+
+/* 圣诞树 */
+
+.tree {
+    width: min(370px, 86vw);
+    height: auto;
+    max-height: 54vh;
+    overflow: visible;
+    filter: drop-shadow(0 12px 15px rgba(0,0,0,.18));
+}
+
+.tree-star {
+    transform-origin: 180px 31px;
+    animation: starshine 2s ease-in-out infinite alternate;
+}
+
+@keyframes starshine {
+    from {
+        filter: drop-shadow(0 0 4px #ffdb80);
+    }
+    to {
+        filter: drop-shadow(0 0 18px #ffe9a8);
+    }
+}
+
+.bulb {
+    animation: blink 1.8s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.ball {
+    animation: ballshine 2.5s infinite alternate;
+}
+
+@keyframes ballshine {
+    from { opacity: .75; }
+    to { opacity: 1; }
+}
+
+/* 雪花 */
+
+.snow-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    opacity: .65;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0,-5vh,0) rotate(0deg);
+    }
+    25% {
+        transform: translate3d(25px,25vh,0) rotate(80deg);
+    }
+    50% {
+        transform: translate3d(-20px,50vh,0) rotate(180deg);
+    }
+    75% {
+        transform: translate3d(18px,75vh,0) rotate(270deg);
+    }
+    100% {
+        transform: translate3d(-10px,110vh,0) rotate(360deg);
+    }
+}
+
+/* 树下光晕 */
+
+.glow {
+    width: 230px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(207,228,239,.2);
+    filter: blur(16px);
+    margin-top: -5px;
+}
+
+/* 祝福文字 */
+
+.greeting {
+    text-align: center;
+    max-width: 390px;
+    width: 100%;
+    margin-top: 2px;
+    padding: 0 8px;
+}
+
+.recipient {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #f7dfaa;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px rgba(255,219,155,.3);
+}
+
+.message {
+    font-size: 13px;
+    line-height: 2.1;
+    letter-spacing: 1px;
+    color: #e7eaf0;
+}
+
+.merry {
+    font-family: Georgia, serif;
+    color: #e8cb8c;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 13px;
+}
+
+/* 惊喜按钮 */
+
+.surprise-btn {
+    margin-top: 18px;
+    padding: 11px 27px;
+    border: 1px solid rgba(246,220,166,.7);
+    border-radius: 30px;
+    background: rgba(244,220,170,.08);
+    color: #f7e7c5;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 18px rgba(245,218,165,.08);
+}
+
+.surprise-btn:hover {
+    background: rgba(244,220,170,.2);
+    box-shadow: 0 0 25px rgba(245,218,165,.25);
+    transform: translateY(-2px);
+}
+
+/* 惊喜弹窗 */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3,10,23,.75);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.card {
+    width: 100%;
+    max-width: 340px;
+    padding: 35px 24px;
+    border: 1px solid rgba(245,218,165,.45);
+    border-radius: 18px;
+    background:
+      linear-gradient(145deg,#203b57,#12253e);
+    text-align: center;
+    box-shadow: 0 0 40px rgba(238,205,140,.12);
+    transform: translateY(20px) scale(.95);
+    transition: .4s;
+}
+
+.modal.show .card {
+    transform: translateY(0) scale(1);
+}
+
+.card-star {
+    font-size: 35px;
+    color: #ffe5a0;
+    text-shadow: 0 0 18px #f6ce7a;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #f4dfb5;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #e3e9f1;
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+}
+
+.card .signature {
+    color: #e8cb8c;
+    margin-top: 20px;
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+}
+
+.close-btn {
+    margin-top: 25px;
+    border: none;
+    background: transparent;
+    color: #e9d4a6;
+    font-size: 13px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+/* 手机适配 */
+
+@media(max-width: 500px) {
+    .content {
+        padding: 8px 15px;
+    }
+
+    .heading {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .tree {
+        width: min(350px, 85vw);
+        max-height: 47vh;
+    }
+
+    .recipient {
+        font-size: 16px;
+        margin-bottom: 9px;
+    }
+
+    .message {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .merry {
+        margin-top: 8px;
+    }
+
+    .surprise-btn {
+        margin-top: 13px;
+        padding: 10px 24px;
+    }
+
+    .moon {
+        width: 34px;
+        height: 34px;
+        right: 9%;
+    }
+
+    .moon::after {
+        width: 31px;
+        height: 31px;
+    }
+}
+
+@media(max-height: 700px) {
+    .tree {
+        max-height: 42vh;
+    }
+
+    .heading {
+        margin-bottom: 0;
+    }
+
+    .surprise-btn {
+        margin-top: 9px;
+    }
+
+    .greeting {
+        margin-top: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    <div class="snow-container" id="snow"></div>
+
+    <main class="content">
+
+        <div class="heading">A LITTLE CHRISTMAS MAGIC</div>
+
+        <!-- 圣诞树 SVG -->
+        <svg class="tree"
+        viewBox="0 0 360 500"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#52966b"/>
+                <stop offset="100%" stop-color="#154b36"/>
+            </linearGradient>
+
+            <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#43855c"/>
+                <stop offset="100%" stop-color="#123f30"/>
+            </linearGradient>
+
+            <radialGradient id="gold">
+                <stop offset="0%" stop-color="#fff5c7"/>
+                <stop offset="100%" stop-color="#e5b85f"/>
+            </radialGradient>
+
+            <radialGradient id="red">
+                <stop offset="0%" stop-color="#ffb6a9"/>
+                <stop offset="100%" stop-color="#bd5260"/>
+            </radialGradient>
+
+            <radialGradient id="blue">
+                <stop offset="0%" stop-color="#d9f5f3"/>
+                <stop offset="100%" stop-color="#75b9cb"/>
+            </radialGradient>
+
+        </defs>
+
+        <!-- 星星 -->
+        <g class="tree-star">
+            <path d="M180 7 L190 26 L211 29 L196 44
+                     L199 65 L180 55 L161 65
+                     L164 44 L149 29 L170 26 Z"
+                  fill="#ffe6a0"
+                  stroke="#fff3cb"
+                  stroke-width="2"/>
+            <circle cx="180" cy="37" r="4" fill="white"/>
+        </g>
+
+        <!-- 树干 -->
+        <path d="M163 390 L197 390 L203 454
+                 L157 454 Z"
+              fill="#936343"/>
+
+        <!-- 树冠第一层 -->
+        <path d="M180 62
+          C158 98 132 130 108 164
+          C130 151 146 170 163 162
+          C171 157 176 163 180 168
+          C184 163 189 157 197 162
+          C214 170 230 151 252 164
+          C228 130 202 98 180 62Z"
+          fill="url(#leaf)" stroke="#76a77d" stroke-width="2"/>
+
+        <!-- 树冠第二层 -->
+        <path d="M180 143
+          C151 180 113 222 79 276
+          C108 260 126 280 151 271
+          C165 264 173 278 180 284
+          C187 278 195 264 209 271
+          C234 280 252 260 281 276
+          C247 222 209 180 180 143Z"
+          fill="url(#leaf2)" stroke="#639b73" stroke-width="2"/>
+
+        <!-- 树冠第三层 -->
+        <path d="M180 248
+          C143 293 101 337 48 416
+          C87 396 117 419 146 407
+          C164 399 173 414 180 421
+          C187 414 196 399 214 407
+          C243 419 273 396 312 416
+          C259 337 217 293 180 248Z"
+          fill="#19553b" stroke="#588e69" stroke-width="2"/>
+
+        <!-- 树叶纹理 -->
+        <g fill="none" stroke="#9ac49b"
+           stroke-width="2" opacity=".35"
+           stroke-linecap="round">
+            <path d="M180 92 Q159 120 143 138"/>
+            <path d="M180 92 Q201 120 217 138"/>
+            <path d="M180 176 Q145 213 119 248"/>
+            <path d="M180 176 Q215 213 241 248"/>
+            <path d="M180 282 Q139 326 101 374"/>
+            <path d="M180 282 Q221 326 259 374"/>
+        </g>
+
+        <!-- 装饰球 -->
+        <g class="ball">
+            <circle cx="180" cy="111" r="8" fill="url(#gold)"/>
+            <circle cx="144" cy="163" r="8" fill="url(#red)"/>
+            <circle cx="220" cy="166" r="8" fill="url(#blue)"/>
+
+            <circle cx="108" cy="246" r="9" fill="url(#gold)"/>
+            <circle cx="155" cy="219" r="8" fill="url(#red)"/>
+            <circle cx="205" cy="235" r="9" fill="url(#gold)"/>
+            <circle cx="260" cy="249" r="9" fill="url(#red)"/>
+
+            <circle cx="75" cy="365" r="9" fill="url(#blue)"/>
+            <circle cx="130" cy="326" r="9" fill="url(#gold)"/>
+            <circle cx="180" cy="350" r="10" fill="url(#red)"/>
+            <circle cx="235" cy="333" r="9" fill="url(#blue)"/>
+            <circle cx="285" cy="371" r="9" fill="url(#gold)"/>
+            <circle cx="145" cy="390" r="8" fill="url(#red)"/>
+            <circle cx="225" cy="397" r="8" fill="url(#gold)"/>
+        </g>
+
+        <!-- 彩灯 -->
+        <g class="bulb">
+            <circle cx="165" cy="87" r="3.5" fill="#fff0a0"/>
+            <circle cx="200" cy="130" r="3" fill="#ffd4c2"/>
+            <circle cx="126" cy="192" r="3.5" fill="#fff0a0"/>
+            <circle cx="230" cy="203" r="3.5" fill="#a9e8ff"/>
+            <circle cx="180" cy="250" r="3.5" fill="#fff0a0"/>
+            <circle cx="91" cy="300" r="3.5" fill="#ffd4c2"/>
+            <circle cx="270" cy="310" r="3.5" fill="#fff0a0"/>
+            <circle cx="155" cy="366" r="3.5" fill="#a9e8ff"/>
+            <circle cx="240" cy="370" r="3.5" fill="#ffd4c2"/>
+        </g>
+
+        <!-- 地面 -->
+        <ellipse cx="180" cy="458" rx="100" ry="10"
+                 fill="#c5dce5" opacity=".15"/>
+
+        <!-- 三个礼物 -->
+        <g>
+            <!-- 左边 -->
+            <rect x="76" y="431" width="65" height="47"
+                  rx="5" fill="#b85c65"/>
+            <rect x="101" y="431" width="13" height="47"
+                  fill="#f1d59a"/>
+            <rect x="76" y="431" width="65" height="9"
+                  rx="3" fill="#d87c7c"/>
+            <path d="M107 431 C80 407 86 399 100 412
+                     L107 431 C113 404 137 409 128 423
+                     Q121 431 107 431Z"
+                  fill="#f1d59a"/>
+
+            <!-- 中间 -->
+            <rect x="144" y="414" width="76" height="64"
+                  rx="5" fill="#d9b978"/>
+            <rect x="176" y="414" width="13" height="64"
+                  fill="#fff0c4"/>
+            <rect x="144" y="414" width="76" height="10"
+                  rx="3" fill="#ebcf91"/>
+            <path d="M182 414 C156 391 153 403 168 410
+                     L182 414 C184 393 209 394 205 407
+                     Q202 414 182 414Z"
+                  fill="#fff0c4"/>
+
+            <!-- 右边 -->
+            <rect x="223" y="438" width="63" height="40"
+                  rx="5" fill="#638d91"/>
+            <rect x="248" y="438" width="12" height="40"
+                  fill="#edcf96"/>
+            <rect x="223" y="438" width="63" height="8"
+                  rx="3" fill="#82aaa6"/>
+            <path d="M254 438 C232 417 232 428 242 434
+                     L254 438 C259 417 281 422 275 434
+                     Q268 439 254 438Z"
+                  fill="#edcf96"/>
+        </g>
+
+        </svg>
+
+        <div class="glow"></div>
+
+        <!-- 祝福文字 -->
+
+        <section class="greeting">
+
+            <div class="recipient">
+                To：雾岛
+            </div>
+
+            <div class="message">
+                圣诞快乐。<br>
+                愿你岁岁平安，所有努力都有回响，<br>
+                一直被温柔和好运包围。
+            </div>
+
+            <div class="merry">
+                MERRY CHRISTMAS ♡
+            </div>
+
+            <button class="surprise-btn" onclick="openSurprise()">
+                ✦ 开启圣诞惊喜 ✦
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- 惊喜卡片 -->
+
+    <div class="modal" id="modal" onclick="outsideClose(event)">
+
+        <div class="card">
+
+            <div class="card-star">✧</div>
+
+            <h2>一份小小的惊喜</h2>
+
+            <p>
+                雾岛，圣诞快乐。<br>
+                <br>
+                愿你走过的每一段路，<br>
+                都有属于自己的风景。<br>
+                <br>
+                愿平凡的日子也藏着惊喜，<br>
+                愿期待的事情都慢慢实现。<br>
+                <br>
+                即使冬天很冷，<br>
+                也希望你的世界始终有光。
+            </p >
+
+            <div class="signature">
+                —— 来自圣诞夜的一份祝福 ♡
+            </div>
+
+            <button class="close-btn" onclick="closeSurprise()">
+                收下这份祝福
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// 星空
+const stars = document.getElementById("stars");
+
+for(let i=0; i<65; i++){
+
+    const s = document.createElement("span");
+
+    s.className = "star";
+    s.textContent = Math.random() > .5 ? "✦" : "·";
+
+    s.style.left = Math.random()*100 + "%";
+    s.style.top = Math.random()*75 + "%";
+    s.style.fontSize = (5+Math.random()*10)+"px";
+    s.style.animationDuration = (2+Math.random()*3)+"s";
+    s.style.animationDelay = Math.random()*3+"s";
+
+    stars.appendChild(s);
+}
+
+// 自然飘雪
+const snow = document.getElementById("snow");
+
+for(let i=0; i<65; i++){
+
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+    flake.textContent = Math.random() > .7 ? "❄" : "·";
+
+    const duration = 8+Math.random()*13;
+
+    flake.style.left = Math.random()*100+"%";
+    flake.style.fontSize = (4+Math.random()*10)+"px";
+    flake.style.opacity = .2+Math.random()*.55;
+    flake.style.animationDuration = duration+"s";
+    flake.style.animationDelay = -Math.random()*duration+"s";
+
+    snow.appendChild(flake);
+}
+
+// 打开惊喜
+function openSurprise(){
+    document.getElementById("modal").classList.add("show");
+}
+
+// 关闭惊喜
+function closeSurprise(){
+    document.getElementById("modal").classList.remove("show");
+}
+
+// 点击卡片外面关闭
+function outsideClose(event){
+    if(event.target.id === "modal"){
+        closeSurprise();
+    }
+}
+
+// ESC关闭
+document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+        closeSurprise();
+    }
+});
+
+</script>
+
+</body>
+</html>
